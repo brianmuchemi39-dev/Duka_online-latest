@@ -1,0 +1,15 @@
+import express from "express"
+
+import { getAllUsers, getUserProfile, getUsersByRole, addUser, updateUser, deleteUser} from "../Controller/userController.js"
+ const route = express.Router();
+
+ // create the end points
+
+ route.get("/all-users", getAllUsers)
+ route.get("/:id", getUserProfile)
+ route.get("/role/:role", getUsersByRole)
+ route.post("/add-user", addUser)
+ route.put("/update/:id", updateUser)
+ route.delete("/delete/:id", deleteUser)
+
+ export default route
